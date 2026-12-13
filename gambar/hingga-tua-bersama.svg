@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15803d"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#g)"/>
+  <path d="M0 120 Q40 90 75 120 T150 120 T225 120 T300 120" fill="none" stroke="#4ade80" stroke-width="3" opacity="0.9"/>
+  <path d="M0 150 Q40 120 75 150 T150 150 T225 150 T300 150" fill="none" stroke="#bbf7d0" stroke-width="2" opacity="0.6"/>
+  <path d="M0 180 Q40 150 75 180 T150 180 T225 180 T300 180" fill="none" stroke="#4ade80" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="150" cy="70" r="26" fill="#4ade80" opacity="0.85"/>
+  <text x="150" y="250" text-anchor="middle" font-family="monospace" font-size="19" fill="#eef7f0">HINGGA TUA</text>
+  <text x="150" y="276" text-anchor="middle" font-family="monospace" font-size="19" fill="#eef7f0">BERSAMA</text>
+</svg>
