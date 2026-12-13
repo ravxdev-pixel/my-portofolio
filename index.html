@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moh. Rahmat Ravano · ravano.dev</title>
+  <meta name="description" content="Portofolio Moh. Rahmat Ravano, siswa RPL yang belajar Python, HTML, CSS, JavaScript, dan Cybersecurity." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #0f130f;
+      --border: #1d2a20;
+      --ink: #eef7f0;
+      --muted: #8d9b91;
+      --green: #4ade80;
+      --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    html.is-loading { overflow: hidden; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 3rem); }
+
+    /* ---------- Latar ---------- */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(74, 222, 128, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 222, 128, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 75%);
+              mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 75%);
+      animation: gridMove 24s linear infinite;
+    }
+    @keyframes gridMove { to { background-position: 0 56px; } }
+    #particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+    .spotlight {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background: radial-gradient(circle 420px at var(--x, 50%) var(--y, 40%), rgba(74, 222, 128, 0.08), transparent 70%);
+    }
+    .progress {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 30;
+      transform-origin: 0 50%; transform: scaleX(0);
+      background: linear-gradient(90deg, #15803d, var(--green), #bbf7d0);
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+    }
+
+    /* ---------- Loader ---------- */
+    .loader {
+      position: fixed; inset: 0; z-index: 100; background: #000;
+      display: grid; place-items: center; padding: 1.25rem;
+      transition: opacity 0.6s ease, visibility 0.6s;
+      animation: loaderSafety 0s linear 4.5s forwards;
+    }
+    @keyframes loaderSafety { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+    .loader.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-box { width: min(100%, 460px); font-family: var(--mono); }
+    .loader-title { margin: 0 0 1.1rem; font-size: 0.85rem; letter-spacing: 0.3em; color: var(--green); }
+    .loader-bar { height: 2px; background: rgba(74, 222, 128, 0.15); overflow: hidden; }
+    .loader-bar span {
+      display: block; width: 0; height: 100%; background: var(--green);
+      box-shadow: 0 0 12px var(--green); transition: width 1.5s var(--ease);
+    }
+    .loader-log {
+      margin: 0.9rem 0 0; min-height: 4.5em; font-size: 0.75rem; line-height: 1.7;
+      color: var(--muted); white-space: pre-line;
+    }
+
+    /* ---------- Navigasi ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.9rem clamp(1.25rem, 5vw, 3rem);
+      background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      animation: navIn 0.8s var(--ease) backwards;
+    }
+    @keyframes navIn { from { transform: translateY(-100%); } to { transform: none; } }
+    .brand { font-family: var(--mono); font-size: 0.95rem; text-decoration: none; }
+    .brand span { color: var(--green); }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(0.7rem, 2.2vw, 1.5rem); }
+    .nav-links a {
+      position: relative; font-family: var(--mono); font-size: 0.8rem; color: var(--muted);
+      text-decoration: none; transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+      background: var(--green); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links a.is-active { color: var(--green); outline: none; }
+    .nav-links a:hover::after, .nav-links a:focus-visible::after, .nav-links a.is-active::after { transform: scaleX(1); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: calc(100vh - 3.5rem);
+      display: flex; flex-direction: column; justify-content: center; padding: 4rem 0 5rem;
+    }
+    .hero .wrap > * { animation: rise 0.9s var(--ease) backwards; }
+    .hero .wrap > :nth-child(2) { animation-delay: 0.15s; }
+    .hero .wrap > :nth-child(3) { animation-delay: 0.3s; }
+    .hero .wrap > :nth-child(4) { animation-delay: 0.45s; }
+    .hero .wrap > :nth-child(5) { animation-delay: 0.6s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+    .name {
+      font-size: clamp(3rem, 10vw, 7rem); line-height: 0.95; font-weight: 700;
+      letter-spacing: -0.035em; margin: 0 0 1.75rem; will-change: transform;
+    }
+    .name span { display: block; }
+    .name span:first-child { color: var(--ink); }
+    .name span + span { color: var(--green); }
+
+    .term-wrap { width: 100%; max-width: 780px; margin-bottom: 0.9rem; }
+    .role {
+      font-family: var(--mono); font-size: clamp(0.9rem, 1.6vw, 1.05rem);
+      color: var(--muted); margin: 0 0 2.25rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+    .term-hint { margin: 0 0 1.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .term-hint kbd {
+      font-family: inherit; color: var(--ink); padding: 0 0.35em;
+      border: 1px solid var(--border); border-radius: 3px;
+    }
+
+    /* ---------- Tombol ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.2rem; border: 1px solid var(--border); border-radius: 6px;
+      font-family: var(--mono); font-size: 0.85rem; text-decoration: none; color: var(--ink);
+      background: transparent;
+      transition: border-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.35s var(--ease);
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn:hover, .btn:focus-visible {
+      border-color: var(--green); color: var(--green); outline: none;
+      box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.15), 0 10px 30px -12px rgba(74, 222, 128, 0.5);
+    }
+    .btn.primary { border-color: var(--green); color: var(--green); }
+
+    /* ---------- Jendela terminal ---------- */
+    .win {
+      position: relative; width: 100%; background: #050805;
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      animation: winFloat 7s ease-in-out infinite;
+      transition: border-color 0.4s, box-shadow 0.4s;
+    }
+    @keyframes winFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .win:focus-within { border-color: rgba(74, 222, 128, 0.45); box-shadow: 0 0 40px -12px rgba(74, 222, 128, 0.35); }
+    .win-bar, .fw-bar {
+      display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1rem;
+      background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--border);
+    }
+    .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 0; padding: 0; }
+    .dot.r { background: #ff5f57; }
+    .dot.y { background: #febc2e; }
+    .dot.g { background: #28c840; }
+    .win-title, .fw-title { margin: 0 auto; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+    .win-body {
+      padding: 1.1rem 1.3rem; min-height: 14rem; max-height: 24rem; overflow-y: auto;
+      font-family: var(--mono); font-size: clamp(0.78rem, 1.6vw, 0.9rem); line-height: 1.75; color: #bbf7d0;
+    }
+    .line { display: flex; flex-wrap: wrap; gap: 0 0.6rem; margin: 0; }
+    .prompt { display: inline-flex; flex-direction: column; line-height: 1.3; white-space: pre; color: var(--green); }
+    .cmd { color: #f0fdf4; white-space: pre-wrap; word-break: break-all; }
+    .cmd.typing::after {
+      content: ""; display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px;
+      vertical-align: -0.18em; background: var(--green); animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .out { display: none; white-space: pre-wrap; color: #a7f3d0; margin: 0 0 0.5rem; }
+    .out.is-shown { display: block; animation: fade 0.4s ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .term-form { align-items: center; }
+    .term-input {
+      flex: 1; min-width: 0; background: transparent; border: 0; outline: none; padding: 0;
+      font: inherit; color: #f0fdf4; caret-color: var(--green);
+    }
+    .term-input::placeholder { color: rgba(187, 247, 208, 0.25); }
+
+    /* ---------- Section ---------- */
+    .block { position: relative; padding: clamp(4.5rem, 10vw, 7rem) 0; border-top: 1px solid var(--border); }
+    .block::before {
+      content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green) 30%, var(--green) 70%, transparent);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+      transform: scaleX(0); transition: transform 1.4s var(--ease);
+    }
+    .block.is-in::before { transform: scaleX(1); }
+    .label { font-family: var(--mono); font-size: 0.8rem; color: var(--green); margin: 0 0 1.5rem; letter-spacing: 0.04em; }
+    .label span { color: var(--muted); }
+    .lead {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.35; font-weight: 600;
+      letter-spacing: -0.015em; margin: 0 0 1.75rem; max-width: 34ch;
+    }
+    .body p { color: var(--muted); max-width: 62ch; line-height: 1.8; margin: 0 0 1rem; }
+    .body strong { color: var(--ink); font-weight: 600; }
+
+    .facts {
+      list-style: none; padding: 0; margin: 2.25rem 0 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;
+    }
+    .facts .wide { grid-column: 1 / -1; }
+    .fact {
+      position: relative; overflow: hidden; height: 100%; padding: 1rem 1.1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      transition: border-color 0.3s, transform 0.4s var(--ease);
+    }
+    .fact::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(74, 222, 128, 0.13), transparent 70%);
+      transition: opacity 0.35s;
+    }
+    .fact:hover { border-color: rgba(74, 222, 128, 0.5); transform: translateY(-3px); }
+    .fact:hover::before { opacity: 1; }
+    .fact .k {
+      position: relative; display: block; font-family: var(--mono); font-size: 0.72rem;
+      color: var(--green); letter-spacing: 0.04em; margin-bottom: 0.4rem;
+    }
+    .fact .v { position: relative; display: block; font-size: 1rem; font-weight: 500; }
+
+    .sub-label { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0 0 0.9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0; }
+    .chip {
+      position: relative; cursor: pointer;
+      font-family: var(--mono); font-size: 0.8rem; padding: 0.5rem 0.85rem;
+      border: 1px solid var(--border); border-radius: 4px; color: #c7f9d4;
+      background: rgba(74, 222, 128, 0.04);
+      transition: border-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .chip:hover, .chip:focus-visible {
+      border-color: rgba(74, 222, 128, 0.6); transform: translateY(-2px);
+      box-shadow: 0 6px 18px -8px rgba(74, 222, 128, 0.5); outline: none;
+    }
+
+    /* ---------- Proyek ---------- */
+    .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 2.25rem; }
+    .pcard {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.6rem;
+      padding: 1.35rem 1.25rem; text-align: left; color: var(--ink); cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      transition: border-color 0.35s, box-shadow 0.4s, translate 0.45s var(--ease);
+    }
+    .pcard::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), rgba(74, 222, 128, 0.14), transparent 70%);
+      transition: opacity 0.35s;
+    }
+    .pcard:hover, .pcard:focus-visible {
+      translate: 0 -5px; border-color: rgba(74, 222, 128, 0.5);
+      box-shadow: 0 18px 40px -22px rgba(74, 222, 128, 0.5); outline: none;
+    }
+    .pcard:hover::before, .pcard:focus-visible::before { opacity: 1; }
+    .pcard.is-active { border-color: var(--green); box-shadow: 0 0 34px -10px rgba(74, 222, 128, 0.55); }
+    .pcard-idx { position: relative; font-family: var(--mono); font-size: 0.72rem; color: var(--green); letter-spacing: 0.08em; }
+    .pcard-title { position: relative; font-size: 1.1rem; font-weight: 600; }
+    .pcard-desc { position: relative; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .pcard-tags { position: relative; margin-top: auto; font-family: var(--mono); font-size: 0.72rem; color: #c7f9d4; }
+
+    .pdetail {
+      max-height: 0; opacity: 0; overflow: hidden; padding: 0 1.25rem;
+      border: 1px solid transparent; border-radius: 10px; margin-top: 0;
+      transition: max-height 0.6s var(--ease), opacity 0.4s ease, margin-top 0.6s var(--ease), padding 0.6s var(--ease), border-color 0.4s;
+    }
+    .pdetail.is-open {
+      max-height: 340px; opacity: 1; margin-top: 1rem; padding: 1.25rem;
+      border-color: var(--border); background: rgba(255, 255, 255, 0.02);
+    }
+    .pdetail h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .pdetail p { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.6; color: var(--muted); }
+    .pd-tags { font-family: var(--mono); font-size: 0.75rem; color: #c7f9d4; }
+    .pd-close {
+      font-family: var(--mono); font-size: 0.75rem; color: var(--ink); cursor: pointer;
+      background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.7rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .pd-close:hover, .pd-close:focus-visible { border-color: var(--green); color: var(--green); outline: none; }
+
+    /* ---------- Musik / kaset ---------- */
+    .deck {
+      display: grid; justify-items: center; gap: 1.1rem;
+      padding: 3.5rem 1rem 1.75rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .cassette {
+      position: relative; width: min(100%, 400px); aspect-ratio: 1.6 / 1;
+      display: flex; flex-direction: column; gap: 0.55rem; padding: 0.9rem 0.9rem 0.6rem;
+      background: linear-gradient(160deg, #1c2a1f, #0b110c);
+      border: 1px solid #2a3d2e; border-radius: 14px;
+      box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+      cursor: pointer; outline: none;
+      transition: transform 0.7s var(--ease), box-shadow 0.5s;
+    }
+    .cassette:focus-visible { box-shadow: 0 0 0 2px var(--green); }
+    .cassette.is-stolen {
+      transform: translateY(-44px) rotate(-5deg);
+      box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.95), 0 0 30px -10px rgba(74, 222, 128, 0.45);
+    }
+    .cs-label {
+      flex: 0 0 auto; display: grid; gap: 0.1rem; padding: 0.5rem 0.7rem;
+      background: #eef7f0; color: #0a0a0a; border-radius: 6px;
+      border-bottom: 4px solid var(--green); font-family: var(--mono);
+    }
+    .cs-tag { font-size: 0.6rem; letter-spacing: 0.12em; color: #3f5a46; }
+    .cs-title { font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cs-sub { font-size: 0.7rem; color: #3f5a46; min-height: 1em; }
+    .cs-window {
+      flex: 1; display: flex; align-items: center; justify-content: space-around;
+      padding: 0 1.5rem; background: #050805; border: 1px solid var(--border); border-radius: 6px;
+    }
+    .reel {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: repeating-conic-gradient(#2a3d2e 0 30deg, #0f130f 30deg 60deg);
+      border: 3px solid var(--border);
+      animation: spin 1.2s linear infinite; animation-play-state: paused;
+    }
+    .cassette.is-playing .reel { animation-play-state: running; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cs-foot { flex: 0 0 auto; text-align: center; font-family: var(--mono); font-size: 0.6rem; color: #4b5f50; letter-spacing: 0.2em; }
+
+    .music-time { margin: 0; font-family: var(--mono); font-size: 0.75rem; color: var(--green); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+    .ctl {
+      font-family: var(--mono); font-size: 0.85rem; color: var(--ink); cursor: pointer;
+      background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.9rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .ctl:hover, .ctl:focus-visible { border-color: var(--green); color: var(--green); outline: none; }
+    .music-msg { margin: 0; min-height: 1.2em; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); text-align: center; }
+    .tracklist { list-style: none; padding: 0; margin: 1.5rem auto 0; display: grid; gap: 0.5rem; max-width: 460px; }
+    .track-btn {
+      width: 100%; text-align: left; cursor: pointer;
+      font-family: var(--mono); font-size: 0.82rem; color: var(--muted);
+      background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.8rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .track-btn:hover, .track-btn:focus-visible { border-color: var(--green); color: var(--ink); outline: none; }
+    .track-btn.is-current { border-color: rgba(74, 222, 128, 0.6); color: var(--green); }
+
+    .track-btn { display: flex; align-items: center; gap: 0.7rem; }
+    .track-thumb { width: 36px; height: 36px; border-radius: 4px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+    .cs-label { background-size: cover; background-position: center; }
+
+    /* ---------- Kontak ---------- */
+    .socials { display: flex; flex-wrap: wrap; gap: 0.8rem; list-style: none; padding: 0; margin: 0; }
+
+    /* ---------- Footer & tombol atas ---------- */
+    .footer { border-top: 1px solid var(--border); padding: 2rem 0; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; }
+    .to-top {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 15;
+      padding: 0.55rem 0.9rem; font-size: 0.78rem; background: rgba(10, 10, 10, 0.9);
+      opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: opacity 0.4s, transform 0.4s var(--ease), border-color 0.3s, color 0.3s;
+    }
+    .to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+    /* ---------- Mini terminal mengambang ---------- */
+    .fw-toggle {
+      position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 16;
+      padding: 0.55rem 0.9rem; font-family: var(--mono); font-size: 0.78rem; color: var(--ink);
+      background: rgba(10, 10, 10, 0.9); border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+    .fw-toggle:hover, .fw-toggle:focus-visible, .fw-toggle[aria-expanded="true"] {
+      border-color: var(--green); color: var(--green); outline: none;
+      box-shadow: 0 0 22px -6px rgba(74, 222, 128, 0.6);
+    }
+    .fw {
+      position: fixed; left: 1.25rem; bottom: 4.5rem; z-index: 17;
+      display: none; width: min(calc(100vw - 2.5rem), 420px);
+      background: #050805; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 0 40px -18px rgba(74, 222, 128, 0.35);
+      transition: translate 0.35s var(--ease);
+    }
+    .fw.is-open { display: block; animation: fwIn 0.5s var(--ease) both; }
+    .fw.is-dragging { transition: none; }
+    .fw.is-min .fw-body { display: none; }
+    .fw-bar { cursor: grab; user-select: none; touch-action: none; }
+    .fw.is-dragging .fw-bar { cursor: grabbing; }
+    .fw-body {
+      height: 18rem; overflow-y: auto; padding: 1rem 1.1rem;
+      font-family: var(--mono); font-size: 0.82rem; line-height: 1.7; color: #bbf7d0;
+    }
+    @keyframes fwIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Kursor kustom ---------- */
+    .c-dot, .c-ring {
+      position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+      border-radius: 50%; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .c-dot.is-on, .c-ring.is-on { opacity: 1; }
+    .c-dot {
+      width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #ecfdf5;
+      box-shadow: 0 0 8px var(--green), 0 0 18px rgba(74, 222, 128, 0.6);
+    }
+    .c-ring {
+      width: 34px; height: 34px; margin: -17px 0 0 -17px;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      transition: opacity 0.3s ease, width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background-color 0.3s, border-color 0.3s;
+    }
+    .c-ring.is-hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(74, 222, 128, 0.08); border-color: rgba(74, 222, 128, 0.95); }
+    .c-ring.is-down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+    html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+    /* ---------- Efek matrix ---------- */
+    .matrix {
+      position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none;
+      opacity: 0; transition: opacity 0.6s ease;
+    }
+    .matrix.is-on { opacity: 0.6; }
+    .matrix.is-done { opacity: 0; }
+
+    /* ---------- Animasi muncul saat di-scroll ---------- */
+    .reveal {
+      opacity: 0; transform: translate3d(0, 22px, 0);
+      transition: opacity 0.8s var(--ease) var(--d, 0s), transform 0.9s var(--ease) var(--d, 0s);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsif ---------- */
+    @media (max-width: 560px) {
+      .facts, .pgrid { grid-template-columns: 1fr; }
+      .fw-toggle { left: 1rem; bottom: 1rem; }
+      .fw { left: 1rem; bottom: 4.2rem; }
+      .fw-body { height: 15rem; }
+      .nav-links { gap: 0.7rem; }
+    }
+    @media (hover: none) {
+      .spotlight { display: none; }
+    }
+
+    /* ---------- Hormati pengaturan "kurangi gerakan" ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .out { display: block; }
+      .bg-grid, #particles, .spotlight, .c-dot, .c-ring, .matrix, .loader { display: none !important; }
+      .block::before { transform: scaleX(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-box">
+      <p class="loader-title">INITIALIZING...</p>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p class="loader-log" id="loaderLog"></p>
+    </div>
+  </div>
+
+  <!-- Latar -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ================= NAVIGASI ================= -->
+  <header class="nav">
+    <a class="brand" href="#top">ravano<span>.dev</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#tentang">tentang</a>
+      <a href="#belajar">teknologi</a>
+      <a href="#proyek">proyek</a>
+      <a href="#musik">musik</a>
+      <a href="#kontak">kontak</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section id="top" class="hero">
+      <div class="wrap">
+        <h1 class="name" id="heroName">
+          <span>Moh. Rahmat</span>
+          <span>Ravano</span>
+        </h1>
+
+        <div class="term-wrap">
+          <div class="win" id="winTerm">
+            <div class="win-bar" aria-hidden="true">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+              <span class="win-title">ravano@portfolio: ~</span>
+            </div>
+            <div class="win-body" id="winBody">
+              <div class="line"><span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span><span class="cmd" data-demo="whoami">whoami</span></div>
+              <div class="out">moh.rahmat.ravano</div>
+              <div class="line"><span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span><span class="cmd" data-demo="role">role</span></div>
+              <div class="out">Student Developer | RPL</div>
+              <div class="line"><span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span><span class="cmd" data-demo="learning">learning</span></div>
+              <div class="out">Python Programming
+Cybersecurity
+HTML · CSS · JavaScript</div>
+              <div class="line"><span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span><span class="cmd" data-demo="status">status</span></div>
+              <div class="out">Always Learning...</div>
+              <form class="line term-form" id="termForm" autocomplete="off">
+                <span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span>
+                <input id="termInput" class="term-input" type="text" aria-label="Ketik perintah"
+                       placeholder="ketik help" spellcheck="false" autocapitalize="off" autocomplete="off" />
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <p class="role">Siswa RPL · 16 tahun · Indonesia</p>
+
+        <div class="actions">
+          <a class="btn primary" href="#tentang">Tentang Saya</a>
+          <a class="btn" href="#kontak">Kontak</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hint dipindah ke bawah terminal lewat CSS-free markup agar layout tetap rapi -->
+
+    <!-- ================= TENTANG ================= -->
+    <section id="tentang" class="block">
+      <div class="wrap">
+        <p class="label reveal"><span>01</span> // tentang saya</p>
+        <h2 class="lead reveal" style="--d: 0.05s">
+          Halo, saya Moh. Rahmat Ravano, siswa RPL yang sedang belajar membuat program dan membangun website.
+        </h2>
+
+        <div class="body">
+          <p class="reveal" style="--d: 0.1s">
+            Saat ini <strong>Python</strong> adalah bahasa pemrograman utama saya. Dari Python saya sudah membuat proyek kecil seperti kalkulator mini dan program Hello World, lalu terus mencoba hal-hal baru.
+          </p>
+          <p class="reveal" style="--d: 0.14s">
+            Di sisi web, saya belajar <strong>HTML, CSS, dan JavaScript</strong>. Portofolio ini saya buat sendiri dengan ketiganya, termasuk terminal interaktif dan pemutar musik di dalamnya.
+          </p>
+          <p class="reveal" style="--d: 0.18s">
+            Saya juga tertarik pada <strong>cybersecurity</strong>, yaitu cara sebuah sistem bekerja, bagaimana celah keamanannya bisa ditemukan, dan bagaimana cara menutupnya. Ini masih tahap belajar dasar, dan saya ingin terus memperdalamnya.
+          </p>
+          <p class="reveal" style="--d: 0.22s">
+            Silakan jelajahi halaman ini. Ketik <strong>help</strong> di terminal untuk melihat perintah yang tersedia.
+          </p>
+        </div>
+
+        <ul class="facts">
+          <li class="wide reveal" style="--d: 0.1s">
+            <div class="fact"><span class="k">Nama</span><span class="v">Moh. Rahmat Ravano</span></div>
+          </li>
+          <li class="reveal" style="--d: 0.14s">
+            <div class="fact"><span class="k">Umur</span><span class="v">16 tahun</span></div>
+          </li>
+          <li class="reveal" style="--d: 0.18s">
+            <div class="fact"><span class="k">Asal</span><span class="v">Indonesia</span></div>
+          </li>
+          <li class="wide reveal" style="--d: 0.22s">
+            <div class="fact"><span class="k">Jurusan</span><span class="v">Rekayasa Perangkat Lunak (RPL)</span></div>
+          </li>
+          <li class="wide reveal" style="--d: 0.26s">
+            <div class="fact"><span class="k">Fokus Belajar</span><span class="v">Python, Cybersecurity, dan web (HTML, CSS, JavaScript)</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= TEKNOLOGI ================= -->
+    <section id="belajar" class="block">
+      <div class="wrap">
+        <p class="label reveal"><span>02</span> // teknologi</p>
+        <h2 class="lead reveal" style="--d: 0.05s">Bahasa dan alat yang saya pakai.</h2>
+        <p class="sub-label reveal" style="--d: 0.08s">// klik salah satu untuk cek status belajarnya di terminal</p>
+        <ul class="chips reveal" style="--d: 0.1s">
+          <li><button class="chip" type="button" data-topic="html">HTML</button></li>
+          <li><button class="chip" type="button" data-topic="css">CSS</button></li>
+          <li><button class="chip" type="button" data-topic="javascript">JavaScript</button></li>
+          <li><button class="chip" type="button" data-topic="python">Python</button></li>
+          <li><button class="chip" type="button" data-topic="cybersecurity">Cybersecurity</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROYEK ================= -->
+    <section id="proyek" class="block">
+      <div class="wrap">
+        <p class="label reveal"><span>03</span> // proyek</p>
+        <h2 class="lead reveal" style="--d: 0.05s">Proyek yang sudah saya buat.</h2>
+
+        <div class="pgrid">
+          <button class="pcard reveal" type="button" style="--d: 0.1s" aria-expanded="false"
+                  data-title="Kalkulator Mini" data-tags="Python"
+                  data-desc="Kalkulator mini yang saya buat dengan Python untuk menghitung operasi dasar. Proyek ini membantu saya melatih cara menerima input dari pengguna dan mengatur logika program.">
+            <span class="pcard-idx">01</span>
+            <span class="pcard-title">Kalkulator Mini</span>
+            <span class="pcard-desc">Kalkulator sederhana berbasis Python untuk operasi hitung dasar.</span>
+            <span class="pcard-tags">Python</span>
+          </button>
+          <button class="pcard reveal" type="button" style="--d: 0.18s" aria-expanded="false"
+                  data-title="Hello World 🗿" data-tags="Python"
+                  data-desc="Program pertama saya dengan Python yang menampilkan tulisan Hello, World! di layar. Langkah awal sebelum masuk ke materi yang lebih dalam. 🗿">
+            <span class="pcard-idx">02</span>
+            <span class="pcard-title">Hello World 🗿</span>
+            <span class="pcard-desc">Program pertama saya dengan Python, langkah awal belajar coding.</span>
+            <span class="pcard-tags">Python</span>
+          </button>
+        </div>
+        <div class="pdetail" id="pdetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= MUSIK ================= -->
+    <section id="musik" class="block">
+      <div class="wrap">
+        <p class="label reveal"><span>04</span> // musik</p>
+        <h2 class="lead reveal" style="--d: 0.05s">Lagu yang menemani saya ngoding.</h2>
+
+        <div class="deck reveal" style="--d: 0.1s">
+          <div class="cassette" id="cassette" role="button" tabindex="0"
+               aria-label="Kaset. Klik untuk mencuri atau mengembalikan kaset">
+            <div class="cs-label">
+              <span class="cs-tag">SIDE A · C60</span>
+              <span class="cs-title" id="csTitle">Another</span>
+              <span class="cs-sub" id="csSub">ravano.dev</span>
+            </div>
+            <div class="cs-window"><span class="reel"></span><span class="reel"></span></div>
+            <div class="cs-foot">ravano.dev</div>
+          </div>
+
+          <p class="music-time" id="musicTime">00:00 / --:--</p>
+
+          <div class="controls">
+            <button class="ctl" id="prevBtn" type="button" aria-label="Lagu sebelumnya">⏮</button>
+            <button class="ctl" id="playBtn" type="button">▶ putar</button>
+            <button class="ctl" id="nextBtn" type="button" aria-label="Lagu berikutnya">⏭</button>
+            <button class="ctl" id="stealBtn" type="button">steal kaset</button>
+          </div>
+
+          <p class="music-msg" id="musicMsg" aria-live="polite"></p>
+        </div>
+
+        <ol class="tracklist" id="tracklist"></ol>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="block">
+      <div class="wrap">
+        <p class="label reveal"><span>05</span> // kontak</p>
+        <h2 class="lead reveal" style="--d: 0.05s">Ikuti saya di media sosial.</h2>
+
+        <ul class="socials">
+          <li class="reveal" style="--d: 0.1s">
+            <a class="btn" href="https://www.instagram.com/dev200319?cnvx=MThjOWw5dThrenN1Mw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              Instagram
+            </a>
+          </li>
+          <li class="reveal" style="--d: 0.14s">
+            <a class="btn" href="https://github.com/ravxdev-pixel" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© 2026 Moh. Rahmat Ravano</span>
+      <span>dibuat dengan HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Mini terminal mengambang (simulasi frontend, tidak menjalankan perintah sistem) -->
+  <button class="fw-toggle" id="fwToggle" type="button" aria-expanded="false" aria-controls="fw">&gt;_ terminal</button>
+  <div class="fw" id="fw" role="dialog" aria-label="Mini terminal">
+    <div class="fw-bar" id="fwBar">
+      <button class="dot r" type="button" data-act="close" aria-label="Tutup terminal"></button>
+      <button class="dot y" type="button" data-act="min" aria-label="Perkecil terminal"></button>
+      <span class="dot g" aria-hidden="true"></span>
+      <span class="fw-title">ravano@portfolio: ~</span>
+    </div>
+    <div class="fw-body" id="fwBody">
+      <div class="out is-shown">Moh. Rahmat Ravano · Student Developer | RPL
+Ketik help untuk melihat perintah.</div>
+      <form class="line term-form" id="fwForm" autocomplete="off">
+        <span class="prompt"><span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span></span>
+        <input id="fwInput" class="term-input" type="text" aria-label="Ketik perintah" placeholder="help"
+               spellcheck="false" autocapitalize="off" autocomplete="off" />
+      </form>
+    </div>
+  </div>
+
+  <a class="btn to-top" id="toTop" href="#top" aria-label="Kembali ke atas">↑ top</a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+      /* ================= LOG KUNJUNGAN (lokal, tanpa IP) ================= */
+      const VISIT_KEY = 'ravano-visits';
+
+      function readVisits() {
+        let d = { count: 0, first: null, last: null };
+        try {
+          const raw = localStorage.getItem(VISIT_KEY);
+          if (raw) d = JSON.parse(raw);
+        } catch (e) {}
+        return d;
+      }
+
+      function recordVisit() {
+        const d = readVisits();
+        const now = new Date().toISOString();
+        d.count = (Number(d.count) || 0) + 1;
+        d.first = d.first || now;
+        d.last = now;
+        try { localStorage.setItem(VISIT_KEY, JSON.stringify(d)); } catch (e) {}
+      }
+
+      function buildLog() {
+        const d = readVisits();
+        const fmt = (iso) => iso
+          ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+          : '-';
+        let tz = '-';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '-'; } catch (e) {}
+        return [
+          'visitor log · statistik lokal browser',
+          'total kunjungan : ' + (d.count || 0),
+          'pertama         : ' + fmt(d.first),
+          'terakhir        : ' + fmt(d.last),
+          'bahasa          : ' + (navigator.language || '-'),
+          'zona waktu      : ' + tz,
+          'layar           : ' + screen.width + 'x' + screen.height,
+          '',
+          'statistik di atas hanya dari browser ini.',
+          'IP publik dicatat terpisah oleh backend jika /api/visit aktif.'
+        ].join('\n');
+      }
+
+      recordVisit();
+
+      /* ================= LOG IP PUBLIK VIA BACKEND =================
+         Backend Vercel membaca IP dari header request, bukan dari browser.
+         Pastikan endpoint /api/visit sudah di-deploy bersama project ini.
+      */
+      function recordServerVisit() {
+        if (!/^https?:$/.test(window.location.protocol)) return;
+        fetch('/api/visit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: '{}',
+          keepalive: true,
+          credentials: 'same-origin'
+        }).catch(() => {
+          // Logging server gagal? Jangan sampai mengganggu tampilan portfolio.
+        });
+      }
+
+      recordServerVisit();
+
+      /* ================= LOADER ================= */
+      const loader = $('#loader');
+      const loaderLog = $('#loaderLog');
+      const loaderBar = $('#loaderBar');
+      let booted = false;
+      try { booted = sessionStorage.getItem('ravano-booted') === '1'; } catch (e) {}
+      const skipLoader = reduce || booted;
+      const demoDelay = skipLoader ? 400 : 2000;
+      let bootDone = false;
+
+      function finishBoot() {
+        if (!loader || bootDone) return;
+        bootDone = true;
+        loader.classList.add('is-out');
+        document.documentElement.classList.remove('is-loading');
+        try { sessionStorage.setItem('ravano-booted', '1'); } catch (e) {}
+        setTimeout(() => loader.remove(), 700);
+      }
+
+      if (loader) {
+        if (skipLoader) {
+          loader.remove();
+          bootDone = true;
+        } else {
+          document.documentElement.classList.add('is-loading');
+          ['loading modules ........ ok', 'mounting terminal ...... ok', 'scanning layout ........ ok', 'access granted']
+            .forEach((text, i) => setTimeout(() => {
+              loaderLog.textContent += (i ? '\n' : '') + text;
+            }, 250 + i * 300));
+          requestAnimationFrame(() => requestAnimationFrame(() => { loaderBar.style.width = '100%'; }));
+          setTimeout(finishBoot, 1700);
+          loader.addEventListener('click', finishBoot);
+        }
+      }
+
+      /* ================= EFEK TEKS ACAK ================= */
+      const CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789#$%&*+<>?';
+      function scramble(el, text, dur = 600) {
+        if (reduce) { el.textContent = text; return; }
+        const id = (el._sid = (el._sid || 0) + 1);
+        const t0 = performance.now();
+        const step = (now) => {
+          if (el._sid !== id) return;
+          const p = Math.min(1, (now - t0) / dur);
+          const keep = Math.floor(p * text.length);
+          el.textContent = p < 1
+            ? [...text].map((ch, i) => (ch === ' ' || i < keep) ? ch : CHARS[Math.floor(Math.random() * CHARS.length)]).join('')
+            : text;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      const heroName = $('#heroName');
+      const nameSpans = $$('span', heroName);
+      nameSpans.forEach((s) => { s.dataset.final = s.textContent; });
+      heroName.setAttribute('aria-label', 'Moh. Rahmat Ravano');
+      if (!reduce) {
+        setTimeout(() => nameSpans.forEach((s, i) => scramble(s, s.dataset.final, 800 + i * 200)), 250);
+      }
+      if (finePointer) {
+        heroName.addEventListener('pointerenter', () => nameSpans.forEach((s) => scramble(s, s.dataset.final, 500)));
+        $$('.actions .btn, .socials .btn').forEach((el) => {
+          const t = el.textContent.trim();
+          el.addEventListener('pointerenter', () => scramble(el, t, 400));
+        });
+      }
+
+      /* ================= MENGETIK (demo terminal hero) ================= */
+      function typeDemo(root) {
+        const items = $$('.cmd[data-demo]', root);
+        if (reduce) {
+          $$('.out', root).forEach((o) => o.classList.add('is-shown'));
+          return;
+        }
+        let i = 0;
+        const next = () => {
+          if (i >= items.length) return;
+          const el = items[i++];
+          const text = el.dataset.demo;
+          el.textContent = '';
+          el.classList.add('typing');
+          let k = 0;
+          const tick = () => {
+            el.textContent = text.slice(0, k);
+            if (k < text.length) {
+              k++;
+              setTimeout(tick, 40 + Math.random() * 50);
+              return;
+            }
+            el.classList.remove('typing');
+            const out = el.closest('.line').nextElementSibling;
+            if (out && out.classList.contains('out')) out.classList.add('is-shown');
+            setTimeout(next, 380);
+          };
+          tick();
+        };
+        next();
+      }
+
+      /* ================= TERMINAL (helper bersama) ================= */
+      function makePrompt() {
+        const p = document.createElement('span');
+        p.className = 'prompt';
+        p.innerHTML = '<span>┌──(ravano㉿portfolio)-[~]</span><span>└─$</span>';
+        return p;
+      }
+
+      function printTo(body, form, cmd, out) {
+        const line = document.createElement('div');
+        line.className = 'line';
+        const c = document.createElement('span');
+        c.className = 'cmd';
+        c.textContent = cmd;
+        line.append(makePrompt(), c);
+        body.insertBefore(line, form);
+        if (out) {
+          const o = document.createElement('div');
+          o.className = 'out is-shown';
+          o.textContent = out;
+          body.insertBefore(o, form);
+        }
+        body.scrollTop = body.scrollHeight;
+      }
+
+      function clearBody(body, form) {
+        Array.from(body.children).forEach((el) => {
+          if (el !== form && (el.classList.contains('line') || el.classList.contains('out'))) el.remove();
+        });
+      }
+
+      /* ================= TERMINAL UTAMA ================= */
+      const winTerm = $('#winTerm');
+      const winBody = $('#winBody');
+      const termForm = $('#termForm');
+      const termInput = $('#termInput');
+
+      const TOPICS = { html: 'HTML', css: 'CSS', javascript: 'JavaScript', js: 'JavaScript', python: 'Python', cybersecurity: 'Cybersecurity' };
+      const SECTIONS = ['tentang', 'belajar', 'proyek', 'musik', 'kontak'];
+      const PROFILE = 'Nama     : Moh. Rahmat Ravano\nUmur     : 16 tahun\nJurusan  : Rekayasa Perangkat Lunak (RPL)\nFokus    : Python, Cybersecurity, web (HTML, CSS, JS)';
+      const HELP = [
+        'help                              tampilkan daftar perintah',
+        'whoami                            siapa saya',
+        'cat profil.txt                    profil singkat',
+        'ls ~/belajar                      topik yang sedang dipelajari',
+        'belajar <topik>                   cek status belajar',
+        'open <bagian>                     lompat ke bagian',
+        '                                  (tentang, belajar, proyek, musik, kontak)',
+        'matrix                            efek hujan kode',
+        'role                              peran saya',
+        'learning                          topik yang dipelajari',
+        'status                            status saat ini',
+        'scan                              simulasi pemindaian belajar',
+        'log                               tampilkan visitor log',
+        'visitor                           alias untuk visitor log',
+        'clear                             bersihkan layar'
+      ].join('\n');
+
+      const cmdHistory = [];
+      let histIdx = 0;
+
+      function scanAnimate(cmd) {
+        printTo(winBody, termForm, cmd, '');
+        const out = document.createElement('div');
+        out.className = 'out is-shown';
+        winBody.insertBefore(out, termForm);
+        const folders = ['html', 'css', 'javascript', 'python', 'cybersecurity'];
+        const total = 20;
+        let step = 0;
+        const frame = () => {
+          const pct = Math.round((step / total) * 100);
+          const bar = '#'.repeat(step) + '.'.repeat(total - step);
+          const folder = folders[Math.min(folders.length - 1, Math.floor((step / total) * folders.length))];
+          out.textContent = 'scanning ~/belajar/' + folder + '\n[' + bar + '] ' + pct + '%'
+            + (step === total ? '\nselesai: 5 topik ditemukan.' : '');
+          winBody.scrollTop = winBody.scrollHeight;
+          if (step < total) {
+            step++;
+            setTimeout(frame, reduce ? 0 : 90 + Math.random() * 90);
+          }
+        };
+        frame();
+      }
+
+      function matrixRain(duration = 4000) {
+        if (reduce) return;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'matrix';
+        document.body.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        const glyphs = '01<>/#$%&*+';
+        const size = 16;
+        let w, h, cols, drops;
+        const resize = () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          cols = Math.ceil(w / size);
+          drops = Array.from({ length: cols }, () => Math.random() * -(h / size));
+          ctx.font = size + 'px "JetBrains Mono", monospace';
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        const t0 = performance.now();
+        const frame = (now) => {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < cols; i++) {
+            const y = drops[i] * size;
+            ctx.fillStyle = 'rgba(187, 247, 208, 0.9)';
+            ctx.fillText(glyphs[Math.floor(Math.random() * glyphs.length)], i * size, y);
+            drops[i] += 0.6 + Math.random() * 0.4;
+            if (y > h && Math.random() > 0.975) drops[i] = Math.random() * -20;
+          }
+          if (now - t0 < duration) {
+            requestAnimationFrame(frame);
+          } else {
+            canvas.classList.add('is-done');
+            setTimeout(() => {
+              window.removeEventListener('resize', resize);
+              canvas.remove();
+            }, 700);
+          }
+        };
+        requestAnimationFrame((n) => { canvas.classList.add('is-on'); frame(n); });
+      }
+
+      function execute(raw) {
+        const cmd = raw.trim().replace(/\s+/g, ' ');
+        if (!cmd) return;
+        cmdHistory.push(cmd);
+        histIdx = cmdHistory.length;
+
+        const c = cmd.toLowerCase();
+        if (c === 'clear') { clearBody(winBody, termForm); return; }
+        if (c === 'scan') { scanAnimate(cmd); return; }
+
+        const parts = c.split(' ');
+        const head = parts[0];
+        const arg = parts[1] || '';
+        let out;
+
+        if (c === 'help') out = HELP;
+        else if (c === 'whoami') out = 'moh.rahmat.ravano';
+        else if (c === 'cat profil.txt') out = PROFILE;
+        else if (c === 'ls ~/belajar') out = 'html/  css/  javascript/  python/  cybersecurity/';
+        else if (c === 'role') out = 'Student Developer | RPL';
+        else if (c === 'learning') out = 'Python Programming\nCybersecurity\nHTML · CSS · JavaScript';
+        else if (c === 'status') out = 'Always Learning...';
+        else if (c === 'matrix') { matrixRain(); out = 'Mode matrix aktif.'; }
+        else if (c === 'log' || c === 'visitor') out = buildLog();
+        else if (head === 'belajar') {
+          if (!arg) out = 'Pakai: belajar <topik>. Pilihan: html, css, javascript, python, cybersecurity.';
+          else if (Object.prototype.hasOwnProperty.call(TOPICS, arg)) out = TOPICS[arg] + ': sedang dipelajari.';
+          else out = 'Topik "' + arg + '" tidak dikenal. Pilihan: html, css, javascript, python, cybersecurity.';
+        } else if (head === 'open') {
+          if (SECTIONS.includes(arg)) {
+            const target = document.getElementById(arg);
+            out = 'Membuka #' + arg + '...';
+            if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+          } else {
+            out = 'Bagian tidak dikenal. Pilihan: tentang, belajar, proyek, musik, kontak.';
+          }
+        } else if (head === 'sudo') {
+          out = 'Permission denied: akses sudo tidak tersedia di portofolio ini.';
+        } else {
+          out = 'Perintah tidak ditemukan: ' + head + '. Ketik help untuk daftar perintah.';
+        }
+
+        printTo(winBody, termForm, cmd, out);
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        execute(termInput.value);
+        termInput.value = '';
+      });
+
+      termInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (histIdx > 0) histIdx--;
+          termInput.value = cmdHistory[histIdx] || '';
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          histIdx = Math.min(cmdHistory.length, histIdx + 1);
+          termInput.value = cmdHistory[histIdx] || '';
+        }
+      });
+
+      // Klik chip teknologi: jalankan "belajar <topik>" di terminal utama
+      $$('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          winTerm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          execute('belajar ' + btn.dataset.topic);
+        });
+      });
+
+      // Tekan "/" untuk langsung fokus ke terminal
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+        winTerm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => termInput.focus({ preventScroll: true }), reduce ? 0 : 400);
+      });
+
+      /* ================= MINI TERMINAL MENGAMBANG ================= */
+      const fw = $('#fw');
+      const fwToggle = $('#fwToggle');
+      const fwBar = $('#fwBar');
+      const fwBody = $('#fwBody');
+      const fwForm = $('#fwForm');
+      const fwInput = $('#fwInput');
+      let fxPos = 0, fyPos = 0;
+
+      function setWidget(open) {
+        fw.classList.toggle('is-open', open);
+        if (!open) fw.classList.remove('is-min');
+        fwToggle.setAttribute('aria-expanded', String(open));
+        if (open) setTimeout(() => fwInput.focus({ preventScroll: true }), 150);
+      }
+
+      fwToggle.addEventListener('click', () => setWidget(!fw.classList.contains('is-open')));
+      fw.addEventListener('click', (e) => {
+        const act = e.target.closest('[data-act]');
+        if (!act) return;
+        if (act.dataset.act === 'close') setWidget(false);
+        if (act.dataset.act === 'min') fw.classList.toggle('is-min');
+      });
+
+      let drag = null;
+      fwBar.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        const r = fw.getBoundingClientRect();
+        drag = { sx: e.clientX, sy: e.clientY, left: r.left, top: r.top, w: r.width, h: r.height, fx: fxPos, fy: fyPos };
+        fw.classList.add('is-dragging');
+        fwBar.setPointerCapture(e.pointerId);
+      });
+      fwBar.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const nl = Math.min(Math.max(8, drag.left + e.clientX - drag.sx), window.innerWidth - drag.w - 8);
+        const nt = Math.min(Math.max(8, drag.top + e.clientY - drag.sy), window.innerHeight - drag.h - 8);
+        fxPos = drag.fx + (nl - drag.left);
+        fyPos = drag.fy + (nt - drag.top);
+        fw.style.translate = fxPos + 'px ' + fyPos + 'px';
+      });
+      const endDrag = () => { drag = null; fw.classList.remove('is-dragging'); };
+      fwBar.addEventListener('pointerup', endDrag);
+      fwBar.addEventListener('pointercancel', endDrag);
+
+      const FW_HELP = [
+        'help       daftar perintah',
+        'about      tentang saya',
+        'skills     yang sedang dipelajari',
+        'projects   proyek yang sudah dibuat',
+        'music      lagu di kaset',
+        'contact    cara menghubungi saya',
+        'whoami     siapa saya',
+        'log        tampilkan visitor log',
+        'visitor    alias untuk visitor log',
+        'clear      bersihkan layar',
+        'exit       tutup terminal'
+      ].join('\n');
+
+      const FW_OUT = {
+        whoami: 'moh.rahmat.ravano',
+        about: 'Moh. Rahmat Ravano · siswa RPL, 16 tahun, Indonesia.\nSedang belajar Python dan Cybersecurity, serta HTML, CSS, dan JavaScript.',
+        skills: 'Sedang dipelajari:\n- Python\n- HTML, CSS, JavaScript\n- Cybersecurity',
+        projects: 'Kalkulator Mini (Python)\nHello World (Python) 🗿\nDetailnya ada di bagian Proyek.',
+        music: 'Playlist: Another · Nuts (Lil Peep) · Hingga Tua Bersama\nPemutarnya ada di bagian Musik.',
+        contact: 'Instagram dan GitHub ada di bagian Kontak.'
+      };
+
+      function fwExecute(raw) {
+        const c = raw.trim().replace(/\s+/g, ' ').toLowerCase();
+        if (!c) return;
+        if (c === 'clear') { clearBody(fwBody, fwForm); return; }
+        if (c === 'exit') { setWidget(false); return; }
+        let out;
+        if (c === 'help') out = FW_HELP;
+        else if (c === 'log' || c === 'visitor') out = buildLog();
+        else if (Object.prototype.hasOwnProperty.call(FW_OUT, c)) out = FW_OUT[c];
+        else out = 'Perintah tidak ditemukan: ' + c + '. Ketik help untuk daftar perintah.';
+        printTo(fwBody, fwForm, c, out);
+      }
+
+      fwForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        fwExecute(fwInput.value);
+        fwInput.value = '';
+      });
+
+      /* ================= KASET / MUSIK ================= */
+      const TRACKS = [
+        { title: 'Another', artist: '', src: 'musik/another.mp3', cover: 'gambar/another.svg' },
+        { title: 'Nuts', artist: 'Lil Peep', src: 'musik/nuts.mp3', cover: 'gambar/nuts.svg' },
+        { title: 'Hingga Tua Bersama', artist: '', src: 'musik/hingga-tua-bersama.mp3', cover: 'gambar/hingga-tua-bersama.svg' }
+      ];
+      const audio = new Audio();
+      audio.preload = 'none';
+      let tIdx = 0;
+      let stolen = false;
+
+      const cassette = $('#cassette');
+      const csTitle = $('#csTitle');
+      const csSub = $('#csSub');
+      const playBtn = $('#playBtn');
+      const musicMsg = $('#musicMsg');
+      const musicTime = $('#musicTime');
+      const tracklist = $('#tracklist');
+      const stealBtn = $('#stealBtn');
+
+      const fmtTime = (s) => {
+        if (!isFinite(s)) return '--:--';
+        const m = Math.floor(s / 60);
+        const r = Math.floor(s % 60);
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      };
+
+      function renderTracks() {
+        tracklist.replaceChildren(...TRACKS.map((t, i) => {
+          const li = document.createElement('li');
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'track-btn' + (i === tIdx ? ' is-current' : '');
+          const im = document.createElement('img');
+          im.src = t.cover; im.alt = ''; im.className = 'track-thumb';
+          b.append(im, document.createTextNode((i + 1) + '. ' + t.title + (t.artist ? ' — ' + t.artist : '')));
+          b.addEventListener('click', () => loadTrack(i, true));
+          li.append(b);
+          return li;
+        }));
+      }
+
+      function loadTrack(i, autoplay) {
+        audio.pause();
+        tIdx = (i + TRACKS.length) % TRACKS.length;
+        const t = TRACKS[tIdx];
+        audio.src = t.src;
+        csTitle.textContent = t.title;
+        csSub.textContent = t.artist || 'ravano.dev';
+        cassette.querySelector('.cs-label').style.backgroundImage =
+          "linear-gradient(rgba(238,247,240,.88), rgba(238,247,240,.88)), url('" + t.cover + "')";
+        musicMsg.textContent = '';
+        renderTracks();
+        if (autoplay) play();
+      }
+
+      function play() {
+        audio.play().catch(() => {
+          musicMsg.textContent = 'File musik belum ada. Taruh mp3 di folder musik/ sesuai daftar.';
+        });
+      }
+
+      audio.addEventListener('play', () => {
+        cassette.classList.add('is-playing');
+        playBtn.textContent = '❚❚ jeda';
+        musicMsg.textContent = '';
+      });
+      audio.addEventListener('pause', () => {
+        cassette.classList.remove('is-playing');
+        playBtn.textContent = '▶ putar';
+      });
+      audio.addEventListener('ended', () => loadTrack(tIdx + 1, true));
+      audio.addEventListener('timeupdate', () => {
+        musicTime.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+      });
+      audio.addEventListener('error', () => {
+        cassette.classList.remove('is-playing');
+        musicMsg.textContent = 'File musik belum ada. Taruh mp3 di folder musik/ sesuai daftar.';
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) play();
+        else audio.pause();
+      });
+      $('#prevBtn').addEventListener('click', () => loadTrack(tIdx - 1, !audio.paused));
+      $('#nextBtn').addEventListener('click', () => loadTrack(tIdx + 1, !audio.paused));
+
+      function toggleSteal() {
+        stolen = !stolen;
+        cassette.classList.toggle('is-stolen', stolen);
+        stealBtn.textContent = stolen ? 'kembalikan' : 'steal kaset';
+        musicMsg.textContent = stolen ? 'kaset dicuri 😏 kembalikan kalau mau dengerin lagi.' : '';
+      }
+      stealBtn.addEventListener('click', toggleSteal);
+      cassette.addEventListener('click', toggleSteal);
+      cassette.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSteal(); }
+      });
+
+      loadTrack(0, false);
+
+      /* ================= PROYEK (detail) ================= */
+      const pcards = $$('.pcard');
+      const pdetail = $('#pdetail');
+
+      function closeDetail() {
+        pdetail.classList.remove('is-open');
+        pcards.forEach((c) => {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function openDetail(card) {
+        const h = document.createElement('h3');
+        h.textContent = card.dataset.title;
+        const p = document.createElement('p');
+        p.textContent = card.dataset.desc;
+        const t = document.createElement('p');
+        t.className = 'pd-tags';
+        t.textContent = card.dataset.tags;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'pd-close';
+        close.textContent = 'tutup ×';
+        close.addEventListener('click', closeDetail);
+        pdetail.replaceChildren(h, p, t, close);
+        pdetail.classList.add('is-open');
+      }
+
+      pcards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const wasActive = card.classList.contains('is-active');
+          closeDetail();
+          if (wasActive) return;
+          card.classList.add('is-active');
+          card.setAttribute('aria-expanded', 'true');
+          openDetail(card);
+        });
+      });
+
+      /* ================= ANIMASI MUNCUL & NAVIGASI ================= */
+      const revealEls = $$('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const ro = new IntersectionObserver((entries, obs) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+        revealEls.forEach((el) => ro.observe(el));
+
+        const bo = new IntersectionObserver((entries, obs) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-in');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        $$('.block').forEach((b) => bo.observe(b));
+
+        const navLinks = $$('.nav-links a');
+        const no = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id));
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        SECTIONS.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) no.observe(el);
+        });
+      }
+      if (reduce) $$('.block').forEach((b) => b.classList.add('is-in'));
+
+      /* ================= SCROLL ================= */
+      const progress = $('#progress');
+      const toTop = $('#toTop');
+      const heroWrap = $('.hero .wrap');
+      let ticking = false;
+
+      function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+        toTop.classList.toggle('is-visible', y > 600);
+        if (!reduce) {
+          heroName.style.transform = 'translate3d(0, ' + (y * 0.16).toFixed(1) + 'px, 0)';
+          heroWrap.style.opacity = String(1 - Math.min(1, y / (window.innerHeight * 0.7)) * 0.7);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => { onScroll(); ticking = false; });
+        }
+      }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      /* ================= EFEK KURSOR & SOROTAN ================= */
+      $$('.fact, .pcard').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      if (finePointer && !reduce) {
+        const spot = $('.spotlight');
+        window.addEventListener('pointermove', (e) => {
+          spot.style.setProperty('--x', e.clientX + 'px');
+          spot.style.setProperty('--y', e.clientY + 'px');
+        }, { passive: true });
+
+        $$('.actions .btn, .socials .btn').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width / 2) * 0.25;
+            const y = (e.clientY - r.top - r.height / 2) * 0.25;
+            el.style.transform = 'translate(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px)';
+          });
+          el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        });
+
+        const dot = document.createElement('div');
+        const ring = document.createElement('div');
+        dot.className = 'c-dot';
+        ring.className = 'c-ring';
+        document.body.append(dot, ring);
+        document.documentElement.classList.add('has-cursor');
+
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        window.addEventListener('pointermove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+          dot.classList.add('is-on');
+          ring.classList.add('is-on');
+        }, { passive: true });
+        document.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+        document.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+        document.addEventListener('pointerover', (e) => {
+          const hit = e.target instanceof Element ? e.target.closest('a, button, input, .pcard, .fact, .chip') : null;
+          ring.classList.toggle('is-hover', !!hit);
+        });
+        const loopRing = () => {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+          requestAnimationFrame(loopRing);
+        };
+        loopRing();
+      }
+
+      /* ================= PARTIKEL LATAR ================= */
+      const pc = $('#particles');
+      if (pc && !reduce) {
+        const ctx = pc.getContext('2d');
+        const LINK = 130;
+        let W = 0, H = 0, pts = [];
+        const build = () => {
+          W = pc.width = window.innerWidth;
+          H = pc.height = window.innerHeight;
+          const n = Math.min(60, Math.round((W * H) / 30000));
+          pts = Array.from({ length: n }, () => ({
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3
+          }));
+        };
+        build();
+        window.addEventListener('resize', build);
+        const draw = () => {
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = 'rgba(187, 247, 208, 0.6)';
+          pts.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = W; else if (p.x > W) p.x = 0;
+            if (p.y < 0) p.y = H; else if (p.y > H) p.y = 0;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          for (let i = 0; i < pts.length; i++) {
+            for (let j = i + 1; j < pts.length; j++) {
+              const a = pts[i], b = pts[j];
+              const dx = a.x - b.x, dy = a.y - b.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < LINK * LINK) {
+                ctx.strokeStyle = 'rgba(74, 222, 128, ' + (0.2 * (1 - d2 / (LINK * LINK))).toFixed(3) + ')';
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(draw);
+        };
+        draw();
+      }
+
+      /* ================= JALANKAN ================= */
+      setTimeout(() => typeDemo(winBody), demoDelay);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (fw.classList.contains('is-open')) setWidget(false);
+        closeDetail();
+      });
+    })();
+  </script>
+
+</body>
+</html>
